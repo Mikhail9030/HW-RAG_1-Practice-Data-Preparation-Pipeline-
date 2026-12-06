@@ -1,0 +1,94 @@
+{
+  "pipeline_version": "1.0.0",
+  "executed_at_utc": "2026-12-06T15:37:06.182559+00:00",
+  "dataset_sha256": "6ba21918d3bb9d82b81c2cbb7f44f289cb2ea95591de9b9d76371d139c46b0a0",
+  "artifacts": {
+    "json": "data/prepared/dataset.json",
+    "jsonl": "data/prepared/dataset.jsonl"
+  },
+  "statistics": {
+    "files_discovered": 10,
+    "files_loaded": 10,
+    "elements_parsed": 12,
+    "dropped_low_quality": 1,
+    "exact_duplicates_removed": 1,
+    "near_duplicates_removed": 1,
+    "documents_exported": 9
+  },
+  "diagnostics": {
+    "parse_errors_count": 1,
+    "parse_errors": [
+      {
+        "source": "10_corrupted_manual.pdf",
+        "file_type": "pdf",
+        "error": "PdfStreamError: Stream has ended unexpectedly"
+      }
+    ],
+    "duplicates": [
+      {
+        "type": "exact",
+        "dropped_source": "03_support_policy_exact_copy.txt",
+        "dropped_section": "general",
+        "matched_source": "02_support_policy.txt",
+        "similarity": 1.0
+      },
+      {
+        "type": "near",
+        "dropped_source": "04_support_policy_near_dup.txt",
+        "dropped_section": "general",
+        "matched_source": "02_support_policy.txt",
+        "similarity": 0.6471
+      }
+    ]
+  },
+  "config_snapshot": {
+    "paths": {
+      "raw_dir": "data/raw",
+      "prepared_dir": "data/prepared",
+      "log_file": "data/prepared/pipeline.log"
+    },
+    "loader": {
+      "allowed_extensions": [
+        ".txt",
+        ".md",
+        ".html",
+        ".htm",
+        ".json",
+        ".csv",
+        ".pdf"
+      ],
+      "recursive": true
+    },
+    "cleaning": {
+      "min_chars": 25,
+      "min_quality_score": 0.55,
+      "remove_boilerplate": true,
+      "boilerplate_patterns": [
+        "(?i)^(accept|reject)\\s+all\\s+cookies.*$",
+        "(?i)^принять\\s+все\\s+cookie.*$",
+        "(?i)^©\\s*\\d{4}.*all\\s+rights\\s+reserved.*$",
+        "(?i)^©\\s*\\d{4}.*все\\s+права\\s+защищены.*$",
+        "(?i)^все\\s+права\\s+защищены.*$",
+        "(?i)^(главная|о\\s+компании|контакты|войти|регистрация)(\\s*\\|\\s*(главная|о\\s+компании|контакты|войти|регистрация))+$"
+      ]
+    },
+    "normalization": {
+      "unicode_form": "NFC",
+      "lowercase": false,
+      "use_spacy": false
+    },
+    "deduplication": {
+      "exact_dedup": true,
+      "near_dedup": true,
+      "similarity_threshold": 0.6,
+      "shingle_size": 3,
+      "num_perm": 128
+    },
+    "export": {
+      "json_filename": "dataset.json",
+      "jsonl_filename": "dataset.jsonl",
+      "manifest_filename": "manifest.json",
+      "indent": 2
+    }
+  }
+}

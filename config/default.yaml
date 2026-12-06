@@ -1,37 +1,38 @@
 paths:
-  raw_dir: "data/raw"
-  prepared_dir: "data/prepared"
-  log_file: "data/prepared/pipeline.log"
+  raw_dir: data/raw
+  prepared_dir: data/prepared
+  log_file: data/prepared/pipeline.log
 
 loader:
-  allowed_extensions: [".txt", ".md", ".html", ".htm", ".json", ".csv", ".pdf"]
+  allowed_extensions: [.txt, .md, .html, .htm, .json, .csv, .pdf]
   recursive: true
 
 cleaning:
   min_chars: 25
-  min_quality_score: 0.45
+  min_quality_score: 0.55
   remove_boilerplate: true
   boilerplate_patterns:
     - '(?i)^(accept|reject)\s+all\s+cookies.*$'
     - '(?i)^принять\s+все\s+cookie.*$'
     - '(?i)^©\s*\d{4}.*all\s+rights\s+reserved.*$'
+    - '(?i)^©\s*\d{4}.*все\s+права\s+защищены.*$'
     - '(?i)^все\s+права\s+защищены.*$'
     - '(?i)^(главная|о\s+компании|контакты|войти|регистрация)(\s*\|\s*(главная|о\s+компании|контакты|войти|регистрация))+$'
 
 normalization:
-  unicode_form: "NFC"
-  lowercase: false          # Сохраняем регистр технических терминов (например, PostgreSQL 16)
-  use_spacy: false          # При true использует spaCy (если установлен), иначе встроенный сегментатор
+  unicode_form: NFC
+  lowercase: false
+  use_spacy: false
 
 deduplication:
   exact_dedup: true
   near_dedup: true
-  similarity_threshold: 0.80
+  similarity_threshold: 0.60
   shingle_size: 3
   num_perm: 128
 
 export:
-  json_filename: "dataset.json"
-  jsonl_filename: "dataset.jsonl"
-  manifest_filename: "manifest.json"
+  json_filename: dataset.json
+  jsonl_filename: dataset.jsonl
+  manifest_filename: manifest.json
   indent: 2

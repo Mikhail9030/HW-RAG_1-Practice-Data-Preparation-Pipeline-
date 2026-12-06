@@ -1,2 +1,5 @@
-# src/rag_prep/__init__.py
-__version__ = "1.0.0"
+﻿import sys
+from rag_prep.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

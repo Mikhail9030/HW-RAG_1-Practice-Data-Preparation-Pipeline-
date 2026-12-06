@@ -1,0 +1,3 @@
+ticket_id,service,city,year,count,status
+INC-101,AuthService,Москва,2026,150,resolved
+INC-102,BillingAPI,Алматы,2026,42,investigating

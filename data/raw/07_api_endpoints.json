@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "title": "Поиск по базе знаний",
+      "endpoint": "/api/v2/search",
+      "method": "POST",
+      "description": "Выполняет векторный поиск по индексированным документам."
+    },
+    {
+      "title": "Статус индексации",
+      "endpoint": "/api/v2/ingest/status",
+      "method": "GET",
+      "description": "Возвращает прогресс обработки пакета документов."
+    }
+  ]
+}

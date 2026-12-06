@@ -1,0 +1,26 @@
+2026-12-06 20:37:05 | INFO    | rag_prep.pipeline | Запуск пайплайна подготовки данных для RAG
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 01_rag_architecture.md (md, 464 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 02_support_policy.txt (txt, 200 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 03_support_policy_exact_copy.txt (txt, 200 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 04_support_policy_near_dup.txt (txt, 182 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 05_kb_portal.html (html, 593 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 06_incidents_report.csv (csv, 149 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 07_api_endpoints.json (json, 539 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 08_ocr_scan_noisy.txt (txt, 252 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 09_noise_only.txt (txt, 90 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.loader | Загружен файл: 10_corrupted_manual.pdf (pdf, 29 байт)
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 01_rag_architecture.md -> 2 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 02_support_policy.txt -> 1 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 03_support_policy_exact_copy.txt -> 1 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 04_support_policy_near_dup.txt -> 1 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 05_kb_portal.html -> 1 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 06_incidents_report.csv -> 2 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 07_api_endpoints.json -> 2 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 08_ocr_scan_noisy.txt -> 1 секций/элементов
+2026-12-06 20:37:05 | INFO    | rag_prep.parser | Распарсен 09_noise_only.txt -> 1 секций/элементов
+2026-12-06 20:37:05 | ERROR   | rag_prep.parser | Ошибка парсинга файла 10_corrupted_manual.pdf: PdfStreamError: Stream has ended unexpectedly
+2026-12-06 20:37:05 | INFO    | rag_prep.cleaner | Отброшен фрагмент из 09_noise_only.txt (section=general, len=7, quality=0.44)
+2026-12-06 20:37:06 | INFO    | rag_prep.deduplicator | Удалён точный дубликат: 03_support_policy_exact_copy.txt [general] (совпадает с 02_support_policy.txt)
+2026-12-06 20:37:06 | INFO    | rag_prep.deduplicator | Удалён near-duplicate (sim=0.65): 04_support_policy_near_dup.txt [general] ~ 02_support_policy.txt [general]
+2026-12-06 20:37:06 | INFO    | rag_prep.exporter | Экспорт завершён: 9 документов -> data/prepared/dataset.json, data/prepared/dataset.jsonl (sha256=6ba21918d3bb)
+2026-12-06 20:37:06 | INFO    | rag_prep.pipeline | Пайплайн завершён. Итоговых документов: 9 | Exact дублей: 1 | Near дублей: 1 | Ошибок парсинга: 1
